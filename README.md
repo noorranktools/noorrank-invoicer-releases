@@ -1,19 +1,19 @@
 # Noor Invoice
 
-**Simple, offline invoicing for freelancers and small businesses.**
+**Offline invoicing for freelancers and small businesses.**
 
-Noor Invoice runs entirely on your computer — no account, no subscription, no cloud. Your data stays local in a SQLite database. Download once, use forever.
+Create invoices, quotes, and credit notes. Track time, chase payments, send by email or WhatsApp. Everything runs on your computer — no account, no subscription, no cloud.
 
 ---
 
 ## Download
 
-Go to [**Releases**](https://github.com/noorranktools/noorrank-invoicer-releases/releases/latest) and pick the file for your platform:
+Go to [**Releases**](https://github.com/noorranktools/noorrank-invoicer-releases/releases/latest) and download the file for your platform:
 
-| Platform | File to download |
-|----------|-----------------|
-| Windows 10/11 (64-bit) | `Noor.Invoice.Setup.X.Y.Z.exe` |
-| macOS (Apple Silicon + Intel) | `Noor.Invoice-X.Y.Z-mac.dmg` |
+| Platform | File |
+|----------|------|
+| Windows 10 / 11 (64-bit) | `Noor.Invoice.Setup.X.Y.Z.exe` |
+| macOS — Apple Silicon + Intel | `Noor.Invoice-X.Y.Z-mac.dmg` |
 
 ---
 
@@ -24,170 +24,302 @@ Go to [**Releases**](https://github.com/noorranktools/noorrank-invoicer-releases
 | OS | Windows 10 or 11 (64-bit) | macOS 12 Monterey or later |
 | RAM | 4 GB | 4 GB |
 | Disk | ~300 MB | ~350 MB |
-| Internet | Only for AI features and auto-updates | Same |
+| Internet | Only for AI features, email, and updates | Same |
 
 ---
 
 ## Installing on Windows
 
 1. Download `Noor.Invoice.Setup.X.Y.Z.exe`
-2. Run the installer — you can choose where to install
-3. A desktop shortcut and Start Menu entry are created
-4. Launch **Noor Invoice** and follow the setup wizard
+2. Run the installer — choose your install folder, or accept the default
+3. A shortcut is created on the Desktop and in the Start Menu
+4. Open **Noor Invoice** and complete the 60-second setup wizard
 
-**Windows SmartScreen warning?** Click *More info* → *Run anyway*. The app is not yet code-signed.
+**Windows SmartScreen warning?** Click *More info* → *Run anyway*. The app is unsigned (no code-signing certificate yet).
 
 ---
 
 ## Installing on macOS
 
 1. Download `Noor.Invoice-X.Y.Z-mac.dmg`
-2. Open the `.dmg` file and drag **Noor Invoice** into your Applications folder
-3. **First launch only:** right-click the app icon → click *Open* → click *Open* in the dialog
+2. Open the `.dmg` and drag **Noor Invoice** to your Applications folder
+3. **First launch only:** right-click the app → *Open* → click *Open* in the dialog that appears
 
-> macOS blocks unsigned apps by default. The right-click → Open method is a one-time bypass. After that, the app opens normally.
+> macOS Gatekeeper blocks unsigned apps. The right-click → Open is a one-time bypass. After that the app opens normally, and auto-updates install without any warning.
 
 ---
 
 ## First-time setup
 
-When you open the app for the first time, a setup wizard walks you through:
+The setup wizard walks through five steps:
 
-1. **Business name** — shown on every invoice
-2. **Address & contact** — your business address, email, website
-3. **Bank details** — account name, number, IFSC/sort code (printed on invoices)
-4. **Logo** — upload your company logo (PNG or JPG)
-5. **Tax settings** — GST number (India) or TRN (UAE), default tax mode
-6. **UPI** — VPA and payment link (printed as a QR code on invoices)
+1. **Business name** — shown on every document
+2. **Address & contact** — address, email, website
+3. **Country & tax** — sets your default currency; unlocks GSTIN (India) or TRN (UAE) fields
+4. **Logo** — upload your logo (PNG or JPG); skip if you don't have one yet
+5. **Done** — open your first invoice
 
-You can change any of these later in **Settings**.
-
----
-
-## What you can do
-
-### Create documents
-- **Invoices** — standard tax invoices
-- **Proforma invoices** — for advance billing
-- **Quotations** — send quotes before work begins
-- **Credit notes** — issue refunds or adjustments
-
-Add line items with title, description, quantity, rate, and optional discount. Choose your tax mode (flat %, VAT, GST intra/inter-state). Export as a Word document (`.docx`), PDF, or UBL XML e-invoice.
-
-### Send by email
-Connect your own email account (Gmail, Outlook, Zoho, etc.) via SMTP. Send invoices as `.docx` attachments directly from the app — no copy-pasting needed.
-
-### Track payments
-Mark invoices as paid (with date), track overdue documents, and view your collections at a glance.
-
-### Recurring invoices
-Set any invoice to repeat daily, weekly, monthly, or yearly. When you open the app, due recurring invoices are automatically created as drafts — or optionally sent straight to the client.
-
-### Time tracking
-Log your hours by client and project. Select time entries and convert them into an invoice with one click.
-
-### Bulk invoicing
-Generate multiple invoices at once — useful for billing several clients on the same schedule.
-
-### Backup & restore
-Export a full JSON backup of your documents, clients, and settings. Restore it on the same or a different machine.
+Everything can be changed later in **Settings**.
 
 ---
 
-## AI features (optional)
+## What you can create
 
-Noor Invoice includes AI-powered helpers for filling out invoices and drafting emails. These use the **Groq API** (free tier available).
+### Invoices, Quotes & Credit Notes
+- **Invoice** — standard tax invoice
+- **Proforma Invoice** — advance billing before work starts
+- **Quotation** — send a quote; convert to invoice when accepted
+- **Credit Note** — issue a refund or adjustment against an existing invoice
 
-**You need your own Groq API key.** Here's how to get one:
+All document types support:
+- Line items with title, description, quantity, rate, and per-item discount
+- HSN/SAC codes per line item (India GST)
+- VAT category per line item: Standard 5% / Zero-rated / Exempt (UAE)
+- Multiple tax modes: flat percentage, GST intra-state (CGST+SGST), GST inter-state (IGST), UAE VAT 5%
+- Multi-currency: INR, AED, USD
+- Bilingual Arabic+English title and labels (UAE VAT invoices)
+- Payment terms, reference number, subject line, signatory name
+- Page density control — compress line spacing to fit more on one page
 
-1. Go to [console.groq.com](https://console.groq.com) and sign up (free)
+### What's printed on the invoice
+- Your logo, company name, tagline
+- Full issuer and client details with GSTIN/TRN if applicable
+- Itemised table with tax breakdown (CGST/SGST or IGST or VAT rows)
+- Bank account details for NEFT/RTGS transfers
+- UPI QR code (INR invoices — scannable in any UPI app)
+- Terms and conditions
+- Signature and stamp placeholder
+
+---
+
+## Export & send
+
+| Format | How |
+|--------|-----|
+| Word document (`.docx`) | Download button — opens a save dialog |
+| PDF | Download button — rendered from the live preview |
+| UBL 2.1 XML | UAE PEPPOL e-invoice format (VAT mode only) |
+| Email | Send directly from the app via your SMTP (Gmail, Zoho, Outlook…) with the DOCX attached |
+| WhatsApp | Saves DOCX to Downloads and opens WhatsApp |
+| CSV | Export your full document list as a spreadsheet |
+
+---
+
+## Client management
+
+- Save clients with name, address, email, country, and tax ID (GSTIN / TRN)
+- Select a saved client on a new invoice — address and tax ID fill in automatically
+- The app remembers how quickly each client pays and suggests a due date: *"Typically pays in ~12d"*
+- **Statement of Account** — generate a DOCX statement for any client showing all documents, payments, and balance due
+
+---
+
+## Track payments
+
+Mark invoices as paid (with date) or unpaid at any time.
+
+The **Collections** page groups all outstanding invoices by age:
+- Not Yet Due
+- 1–30 Days overdue
+- 31–60 Days
+- 61–90 Days
+- 90+ Days
+
+Send a reminder email directly from Collections or the Documents page.
+
+---
+
+## Recurring invoices
+
+Mark any invoice as recurring — Monthly, Quarterly, or Yearly.
+
+Every time you open the app, invoices that are due to recur are **automatically created as drafts**. You can also enable **auto-send** to have them emailed to the client without any manual action.
+
+---
+
+## Escalation reminders
+
+Enable automatic overdue reminders on any invoice. Three tones fire on a schedule:
+- **Gentle** — on the due date
+- **Firm** — 3 days overdue
+- **Urgent** — 7 days overdue
+
+The message templates use variables like `{clientName}`, `{invoiceNo}`, `{amount}`, `{daysPast}`. Edit all three templates in Settings.
+
+---
+
+## Time tracking
+
+Log hours by client and description. Convert logged time into an invoice in one click.
+
+- Built-in timer — hit Start, stop when done, hours are filled in automatically
+- Log entries manually: client, description, date, hours, rate, currency
+- The app remembers the last rate you used for each client
+- Select any combination of entries and generate an invoice — line items pre-filled
+- Entries are marked as invoiced once linked to a document
+
+---
+
+## Bulk invoicing
+
+Generate invoices for multiple clients at once from a saved template.
+
+1. Pick a saved template
+2. Select which clients to invoice
+3. Set issue and due dates
+4. Generate — one draft invoice per client, ready to review and send
+
+---
+
+## Dashboard
+
+At a glance:
+- This Month invoiced (with % change vs last month)
+- Outstanding balance
+- Paid this month
+- Overdue count
+- Year-to-date invoiced
+- Active client count
+- 6-month revenue chart — Issued vs Paid
+- Collection rate — YTD paid ÷ YTD invoiced
+- Tax period summary — pick a quarter to see GST or VAT breakdown, copy or export as CSV
+
+---
+
+## Service catalog
+
+Define reusable line items in Settings (e.g. "SEO Audit — ₹25,000/month"). On any invoice, add them from a one-click picker instead of typing from scratch.
+
+---
+
+## Multiple business profiles
+
+Run more than one business entity from the same app. Each profile has its own company name, address, bank details, and logo. Switch between them from the sidebar dropdown — invoices always use the active profile's details.
+
+---
+
+## AI features (optional — bring your own key)
+
+Noor Invoice includes AI helpers powered by **Groq** (free tier available).
+
+**To enable:**
+1. Go to [console.groq.com](https://console.groq.com) and sign up for free
 2. Create an API key
-3. In Noor Invoice, go to **Settings → AI** and paste your key
-4. The key is stored locally on your machine and never shared
+3. In Noor Invoice: Settings → AI → paste the key
+
+Your key is stored on your machine only. It is never sent anywhere except directly to Groq's servers when you use an AI feature.
 
 **What the AI can do:**
-- Fill in an invoice from a plain-English description ("Invoice Acme Corp ₹50k for SEO work, net 15")
-- Expand a short line-item title into a full description
-- Suggest an email subject line
-- Draft the invoice email body
-- Parse a time-log entry from natural language ("3h audit call Acme @3000/h")
 
-AI features are completely optional. The rest of the app works without any API key.
+| Feature | How to use |
+|---------|-----------|
+| Fill invoice from text | Type in the AI chat panel: *"Invoice Acme ₹2.8L for AEO work, net 15 days"* — the form fills itself |
+| Expand line item | Click ✨ on any line item title to generate a full professional description |
+| Draft email | In the Send by Email panel — one click to write the body |
+| Suggest email subject | Same panel — suggested from invoice details |
+| Parse time entry | In Time Tracker — type *"2h audit call MMS ₹4k yesterday"* and press Enter |
+
+INR shorthand works: "₹50k" = 50,000 · "₹2.8L" = 2,80,000. Natural dates work: "due in 7 days", "end of month".
+
+All AI features are optional. Everything else works without any API key.
 
 ---
 
 ## Auto-updates
 
-Noor Invoice checks for updates in the background each time you open it. When a new version is ready, a banner appears at the top of the screen:
+Noor Invoice checks for updates in the background when you open it. When a new version finishes downloading, a banner appears:
 
-> *"v2.0.4 downloaded — restart to install."*
+> *"🎉 v2.0.4 downloaded — restart to install."*
 
-Click **Restart now** to apply the update. No manual downloading needed.
+Click **Restart now**. No manual download needed.
 
 ---
 
-## Data & privacy
+## Your data & privacy
 
-- All your data (invoices, clients, settings) is stored in a local SQLite database on your computer
-- Nothing is uploaded to any server
-- AI requests go directly from your machine to Groq's API using your key — no intermediary
-- Email is sent through your own SMTP server — the app does not read or store your emails
+- All invoices, clients, and settings are stored in a local SQLite database on your computer
+- Nothing is uploaded to any server by the app
+- AI requests go from your machine directly to Groq's API using your key — no intermediary
+- Email goes through your own SMTP server — the app does not store or forward your emails
+- Backups are JSON files that stay wherever you save them
+
+**Data location:**
+- Windows: `%APPDATA%\noorrank-invoicer\`
+- macOS: `~/Library/Application Support/noorrank-invoicer/`
+
+---
+
+## Backup & restore
+
+**Settings → Data → Export backup** saves a JSON file with all your documents, clients, and settings (excluding logo and SMTP password).
+
+**Import backup** merges the file into your current data — duplicates are skipped, nothing is overwritten.
+
+Use this to move data between machines or keep an offline backup.
 
 ---
 
 ## Frequently asked questions
 
 **Can I use this on multiple computers?**
-Yes — use the JSON backup feature to export from one machine and import on another.
+Export a backup on one machine, import it on the other. Your settings won't transfer but documents and clients will.
 
 **Can I have multiple business profiles?**
-Yes. Go to Settings → Profiles to add additional issuer profiles (e.g. different brands or entities). Switch between them from the sidebar.
+Yes. Settings → Profiles → Add profile. Switch from the sidebar dropdown.
 
-**The macOS app says "developer cannot be verified" — is it safe?**
-Yes. The app is built and published by NoorRank. It is not code-signed yet (Apple requires a paid $99/year Developer account for signing). Use right-click → Open to bypass the warning.
+**macOS says "developer cannot be verified" — is it safe?**
+Yes. The app is built by NoorRank. It's not code-signed yet (Apple charges $99/year for that). Right-click → Open bypasses the warning permanently for that install.
 
-**Can I export to formats other than DOCX?**
-Yes — PDF (from the invoice preview) and UBL 2.1 XML (for UAE PEPPOL e-invoicing). CSV export is also available for your full document list.
+**I see "downloading…" but the update never completes.**
+The download happens in the background and can take a few minutes. If the banner never flips to "restart", close and reopen the app — it will resume.
 
-**Does it work offline?**
-Fully. The only features that need internet are: checking for updates, sending email via SMTP, and using AI (Groq API).
+**Can I use this without internet?**
+Fully offline for everything except: sending email (SMTP), AI features (Groq API), and checking for updates (GitHub).
 
-**Where is my data stored?**
-On Windows: `%APPDATA%\noorrank-invoicer\`
-On macOS: `~/Library/Application Support/noorrank-invoicer/`
+**Does it support GST invoicing?**
+Yes — intra-state (CGST+SGST) and inter-state (IGST). Enter your GSTIN in Settings, and the invoice will show the correct tax breakdown with HSN/SAC codes.
+
+**Does it support UAE VAT?**
+Yes — 5% VAT with per-line-item categories (Standard / Zero-rated / Exempt), TRN field, simplified and full tax invoice formats, and bilingual Arabic+English titles.
+
+**Can I export to other formats?**
+PDF and UBL 2.1 XML (UAE PEPPOL e-invoice) in addition to DOCX. Full CSV export for your records.
 
 ---
 
 ## Release notes
 
 ### v2.0.3 — 14 May 2026
-- **Mac support** — universal binary works on both Apple Silicon and Intel Macs
-- GROQ API key removed from the binary — each user enters their own key in Settings → AI
-- Auto-updater fix: `latest.yml` now correctly reflects the current version
+- **macOS support** — universal binary, works on Apple Silicon and Intel
+- GROQ API key no longer bundled in the app binary — each user enters their own key in Settings → AI
+- Auto-updater fix: `latest.yml` now correctly identifies the installed version
 
 ### v2.0.2 — 13 May 2026
 - Stability fixes
-- First publicly distributed Windows release
+- First publicly distributed release
 
 ### v2.0.1 — 13 May 2026
-- Bug fixes
+- Bug fixes following the v2 rewrite
 
 ### v2.0.0 — 13 May 2026
 Major rewrite:
-- Multi-profile support (multiple business entities)
-- Time tracker with invoice generation
-- Bulk invoice tool
-- Collections / payment tracking dashboard
-- Escalation reminders
+- Multi-profile support (multiple business entities in one app)
+- Time tracker with timer, AI entry parsing, and invoice generation
+- Bulk invoice wizard (one invoice per client from a template)
+- Collections page with aging buckets
+- Escalation reminders (automatic overdue emails on a schedule)
+- Service catalog (reusable line items)
+- Statement of Account per client (DOCX)
 - UBL 2.1 XML e-invoice export
 - JSON backup and restore
-- Additional AI helpers (email draft, time entry parsing, description expand)
+- Additional AI: email draft, email subject, description expand, time entry parsing
+- Dashboard tax period summary (GST / VAT by quarter)
 
-### v1.0.x — 13 May 2026
-Initial internal releases. Core invoicing, DOCX export, email, recurring invoices, AI invoice fill.
+### v1.0.10–v1.0.13 — 13 May 2026
+Initial internal releases. Core invoicing, DOCX + PDF export, email via SMTP, recurring invoices, UPI QR codes, AI invoice fill.
 
 ---
 
-## Support
+## Contact
 
-For issues or questions, contact [noorranktools@gmail.com](mailto:noorranktools@gmail.com).
+[noorranktools@gmail.com](mailto:noorranktools@gmail.com)
